@@ -6,7 +6,8 @@ CREATE TABLE users (
 );
 
 CREATE TABLE accounts (
-    account_id VARCHAR(30) PRIMARY KEY,
+    account_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    account_number VARCHAR(30) NOT NULL UNIQUE,
     user_id VARCHAR(30) NOT NULL,
     balance BIGINT NOT NULL DEFAULT 0,
     account_pin_hash VARCHAR(255) NOT NULL,
@@ -17,8 +18,8 @@ CREATE TABLE accounts (
 CREATE TABLE transfers (
     transfer_id BIGINT AUTO_INCREMENT PRIMARY KEY ,
     transfer_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    sender_account_id VARCHAR(30) NOT NULL,
-    receiver_account_id VARCHAR(30) NOT NULL,
+    sender_account_id BIGINT NOT NULL,
+    receiver_account_id BIGINT NOT NULL,
     amount BIGINT NOT NULL,
     FOREIGN KEY (sender_account_id) REFERENCES accounts (account_id),
     FOREIGN KEY (receiver_account_id) REFERENCES accounts (account_id),
