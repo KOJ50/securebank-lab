@@ -1,0 +1,42 @@
+services:
+  database:
+    # 8.4 선택 이유: LTS(Long Term Support) 버전
+    image: mysql:8.4
+
+    ports:
+      - "127.0.0.1:3306:3306"
+
+    # 참고: https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables
+    env_file:
+      - ".env"
+
+    # 참고: https://hub.docker.com/_/mysql#where-to-store-data
+    # 참고: https://docs.docker.com/engine/storage/bind-mounts#use-a-bind-mount-with-docker-compose
+    volumes:
+      - type: bind
+        source: ./database/init
+        target: /docker-entrypoint-initdb.d # MySQL 초기화 경로
+        read_only: true
+
+      - type: volume # 데이터 영속성 확보
+        source: database_data
+        target: /var/lib/mysql
+
+    networks:
+      - database_network
+
+    # 참고: https://docs.docker.com/reference/compose-file/workload-spec/#healthcheck
+    # 참고: https://dev.mysql.com/doc/refman/8.4/en/mysqladmin.html
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
+
+volumes:
+  database_data:
+
+networks:
+  database_network: {}
