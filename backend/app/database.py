@@ -1,5 +1,6 @@
 from sqlalchemy import create_engine, URL
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import settings
 
@@ -25,3 +26,7 @@ def get_db():
         yield db
     finally:
         db.close()
+
+# SQLAlchemy ORM의 공통 Base 클래스 정의
+class Base(DeclarativeBase):
+    pass
