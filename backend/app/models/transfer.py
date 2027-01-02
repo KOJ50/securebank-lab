@@ -7,10 +7,14 @@ from sqlalchemy import (
     CheckConstraint,
     func
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.models.account import Account
 
 class Transfer(Base):
     __tablename__ = "transfers"
@@ -49,4 +53,15 @@ class Transfer(Base):
     amount: Mapped[int] = mapped_column(
         BigInteger,
         nullable=False
+    )
+
+    # ORM 관계 지정: 송금 계좌, 수신 계좌 객체 조회 가능
+    sender_account: Mapped["Account"] = relationship(
+        back_populates="sent_transfers",
+        foreign_keys=[sender_account_id]
+    )
+
+    receiver_account: Mapped["Account"] = relationship(
+        back_populates="received_transfers",
+        foreign_keys=[receiver_account_id]
     )
