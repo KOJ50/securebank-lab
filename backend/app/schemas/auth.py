@@ -24,7 +24,7 @@ class UserRegister(BaseModel):
     )
 
     password: SecretStr = Field(
-        min_length=15,
+        min_length=10,
         max_length=128
     )
 
